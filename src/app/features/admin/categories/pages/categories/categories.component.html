@@ -1,3 +1,94 @@
-<p>
-  categories works!
-</p>
+<div class="min-h-screen bg-(--mode-bg)">
+  <!-- Header -->
+  <div class="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <h1 class="text-3xl font-bold text-(--mode-color)">All Categories</h1>
+
+    <button pButton icon="pi pi-plus" label="Add a new category" class="font-medium"></button>
+  </div>
+  <div class="rounded-xl bg-(--mode-bg) border border-(--placeholder) p-4 shadow-xl">
+    <!-- Search -->
+    <div class="relative mb-5">
+      <i
+        class="pi pi-search absolute left-3 top-1/2 -translate-y-1/2 text-sm text-(--placeholder)"
+      ></i>
+
+      <input
+        type="text"
+        placeholder="Search by Name..."
+        (input)="dt.filterGlobal($any($event.target).value, 'contains')"
+        class="w-full rounded-lg border border-(--placeholder)/40 bg-transparent py-2.5 pl-9 pr-3 text-sm text-(--mode-color) outline-none transition placeholder:text-(--placeholder) focus:border-(--primary-color)"
+      />
+    </div>
+
+    <!-- Categories Table -->
+    <p-table
+      #dt
+      [value]="isLoading() ? skeletonRows : categories()"
+      [paginator]="true"
+      [rows]="10"
+      [rowsPerPageOptions]="[5, 10, 20]"
+      [showCurrentPageReport]="false"
+      [globalFilterFields]="['title']"
+      [tableStyle]="{ 'min-width': '30rem' }"
+      paginatorPosition="bottom"
+      [paginator]="!isLoading()"
+      styleClass="categories-table"
+    >
+      <!-- Table Header -->
+      <ng-template pTemplate="header">
+        <tr>
+          <th class="font-bold! w-[35%]">Name</th>
+          <th class="font-bold! w-[35%]">Products</th>
+          <th class="font-bold! w-[30%] text-center! lg:text-right!">Actions</th>
+        </tr>
+      </ng-template>
+
+      <!-- Table Body -->
+      <ng-template pTemplate="body" let-category>
+        <tr>
+          @if (isLoading()) {
+            <td>
+              <p-skeleton width="8rem" height="0.6rem" borderRadius="4px" />
+            </td>
+            <td><p-skeleton width="3rem" height="0.6rem" borderRadius="4px" /></td>
+            <td>
+              <div class="flex items-center justify-between lg:justify-end gap-2">
+                <p-skeleton width="2rem" height="2rem" borderRadius="10px" />
+                <p-skeleton width="2rem" height="2rem" borderRadius="10px" />
+              </div>
+            </td>
+          } @else {
+            <td>
+              <span class="font-medium text-(--mode-color)">
+                {{ category.title }}
+              </span>
+            </td>
+
+            <td>
+              <span class="text-sm text-(--mode-color)">
+                {{ category._count.products }} products
+              </span>
+            </td>
+
+            <td>
+              <div class="flex items-center justify-between lg:justify-end gap-2">
+                <!-- Edit -->
+                <button pButton icon="pi pi-pencil"></button>
+
+                <!-- Delete -->
+                <button pButton icon="pi pi-trash"></button>
+              </div>
+            </td>
+          }
+        </tr>
+      </ng-template>
+
+      <!-- Empty Message -->
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="3" class="py-8! text-center! text-(--placeholder)">No categories found.</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</div>

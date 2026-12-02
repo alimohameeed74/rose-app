@@ -87,6 +87,32 @@ button:disabled {
   /* Skeleton Loaders */
   --p-skeleton-background: #e4e4e7 !important;
   --p-skeleton-animation-background: #f4f4f5 !important;
+
+  /* DataTable */
+  --p-datatable-header-cell-background: var(--mode-bg) !important;
+  --p-datatable-header-cell-color: var(--mode-color) !important;
+  --p-datatable-header-cell-border-color: var(--placeholder) !important;
+
+  --p-datatable-row-background: var(--mode-bg) !important;
+  --p-datatable-row-color: var(--mode-color) !important;
+  --p-datatable-row-border-color: var(--placeholder) !important;
+  --p-datatable-row-hover-background: #fce8e9 !important;
+  --p-datatable-row-hover-color: var(--mode-color) !important;
+
+  --p-datatable-body-cell-border-color: var(--placeholder) !important;
+
+  /* Paginator */
+  --p-paginator-background: var(--mode-bg) !important;
+  --p-paginator-color: var(--mode-color) !important;
+  --p-paginator-border-color: transparent !important;
+
+  --p-paginator-nav-button-color: var(--mode-color) !important;
+  --p-paginator-nav-button-hover-background: #fce8e9 !important;
+  --p-paginator-nav-button-hover-color: var(--primary-color) !important;
+
+  --p-paginator-nav-button-selected-background: var(--primary-color) !important;
+  --p-paginator-nav-button-selected-color: white !important;
+
   /* ================================================================================================== */
 }
 
@@ -157,5 +183,30 @@ button:disabled {
   /* Skeleton Loaders */
   --p-skeleton-background: #3f3f46 !important;
   --p-skeleton-animation-background: #52525b !important;
+
+  /* DataTable */
+  --p-datatable-header-cell-background: var(--mode-bg) !important;
+  --p-datatable-header-cell-color: var(--mode-color) !important;
+  --p-datatable-header-cell-border-color: var(--placeholder) !important;
+
+  --p-datatable-row-background: var(--mode-bg) !important;
+  --p-datatable-row-color: var(--mode-color) !important;
+  --p-datatable-row-border-color: var(--placeholder) !important;
+  --p-datatable-row-hover-background: #3f2930 !important;
+  --p-datatable-row-hover-color: var(--mode-color) !important;
+
+  --p-datatable-body-cell-border-color: var(--placeholder) !important;
+
+  /* Paginator */
+  --p-paginator-background: var(--mode-bg) !important;
+  --p-paginator-color: var(--mode-color) !important;
+  --p-paginator-border-color: transparent !important;
+
+  --p-paginator-nav-button-color: var(--mode-color) !important;
+  --p-paginator-nav-button-hover-background: #3f2930 !important;
+  --p-paginator-nav-button-hover-color: var(--primary-color) !important;
+
+  --p-paginator-nav-button-selected-background: var(--primary-color) !important;
+  --p-paginator-nav-button-selected-color: white !important;
   /* ================================================================================================== */
 }

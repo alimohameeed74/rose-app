@@ -1,3 +1,261 @@
-<p>home works!</p>
-{{ authService.isUserlogged_() }}
-{{ authService.loggedUserData_() | json }}
+<main class="bg-(--mode-bg) text-(--mode-color)">
+  <!-- Hero Section -->
+  <section class="md:py-20">
+    <div class="grid grid-cols-1 lg:grid-cols-2 items-center gap-12">
+      <div class="space-y-6">
+        <span
+          class="inline-flex items-center gap-2 rounded-full bg-(--primary-color)/10 px-4 py-2 text-sm font-medium text-(--primary-color)"
+        >
+          <i class="pi pi-sparkles"></i>
+          Discover Your Style
+        </span>
+
+        <h1 class="text-4xl md:text-6xl font-bold leading-tight">
+          Find Everything
+          <span class="text-(--primary-color)">You Love</span>
+          In One Place.
+        </h1>
+
+        <p class="text-(--placeholder) text-base md:text-lg leading-relaxed max-w-xl">
+          Explore a world of amazing products, exclusive deals, and everyday essentials. Shopping
+          has never been easier.
+        </p>
+
+        <div class="flex flex-wrap gap-3">
+          <a
+            routerLink="/main/products"
+            class="bg-(--primary-color) text-white px-7 py-3 rounded-xl font-semibold hover:opacity-90 transition"
+          >
+            Shop Now
+            <i class="pi pi-arrow-right ml-2"></i>
+          </a>
+
+          <a
+            routerLink="/main/categories"
+            class="border border-(--placeholder)/40 px-7 py-3 rounded-xl font-semibold hover:bg-(--placeholder)/10 transition"
+          >
+            Explore Categories
+          </a>
+        </div>
+
+        <div class="flex flex-wrap gap-8 pt-5">
+          <div>
+            <h3 class="text-2xl font-bold">10K+</h3>
+            <p class="text-sm text-(--placeholder)">Happy Customers</p>
+          </div>
+
+          <div>
+            <h3 class="text-2xl font-bold">5K+</h3>
+            <p class="text-sm text-(--placeholder)">Products</p>
+          </div>
+
+          <div>
+            <h3 class="text-2xl font-bold">4.9/5</h3>
+            <p class="text-sm text-(--placeholder)">Customer Rating</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative">
+        <img
+          src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1000"
+          alt="Shopping collection"
+          class="w-full h-87.5 md:h-120 object-cover rounded-3xl"
+        />
+
+        <div
+          class="absolute bottom-5 left-5 right-5 bg-white/90 backdrop-blur-md text-zinc-900 rounded-2xl p-5 flex justify-between items-center"
+        >
+          <div>
+            <p class="text-sm text-zinc-500">Discover something new</p>
+            <h3 class="font-bold text-lg">Your next favorite is here</h3>
+          </div>
+          <i class="pi pi-arrow-up-right text-2xl text-(--primary-color)"></i>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits -->
+  <section class="mb-10">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      @for (item of benefits(); track item.title) {
+        <div class="flex items-center gap-4 p-5 rounded-2xl border border-(--placeholder)/20">
+          <div
+            class="w-12 h-12 shrink-0 rounded-xl bg-(--primary-color)/10 flex items-center justify-center"
+          >
+            <i [class]="item.icon + ' text-xl text-(--primary-color)'"></i>
+          </div>
+
+          <div>
+            <h3 class="font-semibold">{{ item.title }}</h3>
+            <p class="text-sm text-(--placeholder)">{{ item.description }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- Explore Categories -->
+  <section class="py-12">
+    <div class="flex flex-col sm:flex-row justify-between sm:items-end gap-4 mb-7">
+      <div>
+        <p class="text-sm text-(--primary-color) font-semibold mb-2">EXPLORE MORE</p>
+
+        <h2 class="text-3xl font-bold">Everything You Need</h2>
+
+        <p class="text-(--placeholder) mt-2">
+          From everyday essentials to something special, find it all in one place.
+        </p>
+      </div>
+
+      <a
+        routerLink="/main/categories"
+        class="inline-flex items-center gap-2 text-(--primary-color) font-semibold hover:gap-3 transition-all"
+      >
+        Explore Categories
+        <i class="pi pi-arrow-right"></i>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="rounded-2xl bg-(--placeholder)/5 border border-(--placeholder)/15 p-6">
+        <i class="pi pi-th-large text-3xl text-(--primary-color)"></i>
+
+        <h3 class="text-xl font-bold mt-4">Multiple Categories</h3>
+
+        <p class="text-(--placeholder) mt-2 leading-relaxed">
+          Explore a wide variety of categories designed to make finding your favorite products
+          easier.
+        </p>
+      </div>
+
+      <div class="rounded-2xl bg-(--placeholder)/5 border border-(--placeholder)/15 p-6">
+        <i class="pi pi-star text-3xl text-(--primary-color)"></i>
+
+        <h3 class="text-xl font-bold mt-4">Quality Products</h3>
+
+        <p class="text-(--placeholder) mt-2 leading-relaxed">
+          Discover carefully selected products that bring quality and value to your everyday life.
+        </p>
+      </div>
+
+      <div class="rounded-2xl bg-(--placeholder)/5 border border-(--placeholder)/15 p-6">
+        <i class="pi pi-heart text-3xl text-(--primary-color)"></i>
+
+        <h3 class="text-xl font-bold mt-4">Something For Everyone</h3>
+
+        <p class="text-(--placeholder) mt-2 leading-relaxed">
+          Find products that match your needs, preferences, and personal style.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Preview -->
+  <section class="py-12">
+    <div
+      class="rounded-3xl border border-(--placeholder)/20 p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8"
+    >
+      <div class="max-w-xl">
+        <p class="text-sm text-(--primary-color) font-semibold mb-2">OUR PRODUCTS</p>
+
+        <h2 class="text-3xl md:text-4xl font-bold leading-tight">
+          Ready to Find Your Next Favorite Product?
+        </h2>
+
+        <p class="text-(--placeholder) mt-4 leading-relaxed">
+          Browse our complete collection and discover products you'll love. Your next great find is
+          just one click away.
+        </p>
+
+        <a
+          routerLink="/main/products"
+          class="inline-flex items-center gap-3 mt-6 bg-(--primary-color) text-white px-7 py-3 rounded-xl font-semibold hover:opacity-90 transition"
+        >
+          View All Products
+          <i class="pi pi-arrow-right"></i>
+        </a>
+      </div>
+
+      <div
+        class="w-36 h-36 md:w-48 md:h-48 shrink-0 rounded-full bg-(--primary-color)/10 flex items-center justify-center"
+      >
+        <i class="pi pi-shopping-bag text-7xl md:text-8xl text-(--primary-color)"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- Promotional Banner -->
+  <section class="py-12">
+    <div class="relative overflow-hidden rounded-3xl bg-(--primary-color) p-8 md:p-14 text-white">
+      <div class="relative z-10 max-w-xl space-y-5">
+        <span class="text-sm font-semibold uppercase tracking-widest opacity-80">
+          Special Offer
+        </span>
+
+        <h2 class="text-3xl md:text-5xl font-bold leading-tight">Great Deals. Better Choices.</h2>
+
+        <p class="text-white/85 text-lg">
+          Discover amazing deals on your favorite products. Don't miss out on your next great find.
+        </p>
+
+        <a
+          routerLink="/main/occasions"
+          class="inline-flex items-center bg-white text-zinc-900 px-7 py-3 rounded-xl font-semibold hover:bg-zinc-100 transition"
+        >
+          Explore Occassions
+          <i class="pi pi-arrow-right ml-2"></i>
+        </a>
+      </div>
+
+      <i class="pi pi-shopping-bag absolute -right-8 -bottom-12 text-[220px] opacity-15"></i>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="py-16">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <p class="text-sm text-(--primary-color) font-semibold mb-2">WHY SHOP WITH US?</p>
+
+      <h2 class="text-3xl md:text-4xl font-bold">Shopping Made Simple</h2>
+
+      <p class="text-(--placeholder) mt-3">
+        We believe great shopping is about more than just products. It's about making every
+        experience convenient and enjoyable.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="text-center p-7 rounded-2xl bg-(--placeholder)/5">
+        <i class="pi pi-truck text-4xl text-(--primary-color)"></i>
+
+        <h3 class="font-bold text-xl mt-5 mb-2">Fast Delivery</h3>
+
+        <p class="text-(--placeholder) leading-relaxed">
+          Get your favorite products delivered right to your doorstep.
+        </p>
+      </div>
+
+      <div class="text-center p-7 rounded-2xl bg-(--placeholder)/5">
+        <i class="pi pi-shield text-4xl text-(--primary-color)"></i>
+
+        <h3 class="font-bold text-xl mt-5 mb-2">Secure Shopping</h3>
+
+        <p class="text-(--placeholder) leading-relaxed">
+          Enjoy a safe and reliable shopping experience every time.
+        </p>
+      </div>
+
+      <div class="text-center p-7 rounded-2xl bg-(--placeholder)/5">
+        <i class="pi pi-headset text-4xl text-(--primary-color)"></i>
+
+        <h3 class="font-bold text-xl mt-5 mb-2">Customer Support</h3>
+
+        <p class="text-(--placeholder) leading-relaxed">
+          Our team is always ready to help whenever you need us.
+        </p>
+      </div>
+    </div>
+  </section>
+</main>

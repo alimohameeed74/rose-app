@@ -13,15 +13,11 @@ export const routes: Route[] = [
   },
   {
     path: 'categories',
-    loadComponent: () =>
-      import('./categories/pages/categories/categories.component').then(
-        (p) => p.CategoriesComponent,
-      ),
+    loadChildren: () => import('./categories/admin-categories.routes').then((r) => r.routes),
   },
   {
     path: 'occasions',
-    loadComponent: () =>
-      import('./occasions/pages/occasions/occasions.component').then((p) => p.OccasionsComponent),
+    loadChildren: () => import('./occasions/admin-occasions.routes').then((r) => r.routes),
   },
   {
     path: 'products',
