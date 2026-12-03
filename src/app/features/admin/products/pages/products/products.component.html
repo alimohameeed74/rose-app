@@ -46,7 +46,7 @@
       </ng-template>
 
       <!-- Table Body -->
-      <ng-template pTemplate="body" let-category>
+      <ng-template pTemplate="body" let-product>
         <tr>
           @if (isLoading()) {
             <td>
@@ -64,23 +64,23 @@
           } @else {
             <td>
               <span class="font-medium text-(--mode-color)">
-                {{ category.title }}
+                {{ product.title }}
               </span>
             </td>
 
             <td>
               <span class="text-sm text-(--mode-color)">
-                {{ category.price | currency }}
+                {{ product.price | currency }}
               </span>
             </td>
             <td>
               <span class="text-sm text-(--mode-color)">
-                {{ category.stock }}
+                {{ product.stock }}
               </span>
             </td>
             <td>
               <span class="text-sm text-(--mode-color)">
-                {{ category.ratings }}
+                {{ product.ratings }}
               </span>
             </td>
 
@@ -90,7 +90,16 @@
                 <button pButton icon="pi pi-pencil"></button>
 
                 <!-- Delete -->
-                <button pButton icon="pi pi-trash"></button>
+                <button
+                  (click)="deleteProduct(product.id)"
+                  [disabled]="deleteLoading() && deletedProductIds().includes(product.id)"
+                  pButton
+                  [icon]="
+                    deleteLoading() && deletedProductIds().includes(product.id)
+                      ? 'pi pi-spin pi-spinner'
+                      : 'pi pi-trash'
+                  "
+                ></button>
               </div>
             </td>
           }

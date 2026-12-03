@@ -1,3 +1,155 @@
-<p>
-  overview works!
-</p>
+<div class="min-h-screen space-y-8 bg-(--mode-bg) text-(--mode-color)">
+  <!-- Welcome Section -->
+  <section class="relative overflow-hidden rounded-2xl bg-(--primary-color) p-8 md:p-12 text-white">
+    <div class="relative z-10 max-w-2xl space-y-4">
+      <span class="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-sm">
+        <i class="pi pi-sparkles"></i>
+        Admin Control Center
+      </span>
+
+      <h1 class="text-3xl md:text-4xl font-bold">Welcome to Your Dashboard</h1>
+
+      <p class="text-rose-100 leading-relaxed text-sm md:text-base">
+        Manage your e-commerce store with ease. Keep your products, categories, and occasions
+        organized in one place and maintain a smooth shopping experience for your customers.
+      </p>
+
+      <div class="flex flex-wrap gap-3 pt-3">
+        <span class="flex items-center gap-2 text-sm text-rose-100">
+          <i class="pi pi-check-circle"></i>
+          Easy Management
+        </span>
+        <span class="flex items-center gap-2 text-sm text-rose-100">
+          <i class="pi pi-check-circle"></i>
+          Organized Store
+        </span>
+      </div>
+    </div>
+
+    <i
+      class="pi pi-shop absolute -right-8 -bottom-12 text-[220px] text-white/10 rotate-[-15deg]"
+    ></i>
+  </section>
+
+  <!-- About Dashboard -->
+  <section class="space-y-3">
+    <div>
+      <h2 class="text-xl font-bold">About Your Dashboard</h2>
+      <p class="text-sm text-gray-500 mt-1">Everything you need to keep your store organized.</p>
+    </div>
+
+    <div class="rounded-2xl border border-gray-200 dark:border-zinc-800 p-6 space-y-3">
+      <div class="flex items-center gap-3">
+        <div class="size-11 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center">
+          <i class="pi pi-cog text-xl"></i>
+        </div>
+        <h3 class="font-semibold">Your Store, Your Control</h3>
+      </div>
+
+      <p class="text-sm text-gray-500 leading-7">
+        This dashboard provides a centralized place to manage your store's content and organization.
+        You can add new products, organize them into categories, and manage different occasions to
+        make it easier for customers to discover the perfect gifts and products.
+      </p>
+    </div>
+  </section>
+
+  <!-- Management Sections -->
+  <section class="space-y-4">
+    <div>
+      <h2 class="text-xl font-bold">Management Sections</h2>
+      <p class="text-sm text-gray-500 mt-1">
+        Explore the main sections of your store management system.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <!-- Products -->
+      <div
+        (click)="goTo('products')"
+        class="rounded-2xl cursor-pointer border border-gray-200 dark:border-zinc-800 p-6 hover:border-rose-300 transition-colors space-y-4"
+      >
+        <div class="size-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center">
+          <i class="pi pi-box text-xl"></i>
+        </div>
+
+        <h3 class="font-bold text-lg">Products Management</h3>
+
+        <p class="text-sm text-gray-500 leading-6">
+          Manage your store's products, update product details, control pricing, and keep your
+          product catalog up to date.
+        </p>
+
+        <div class="flex items-center gap-2 text-sm font-medium text-rose-700 dark:text-rose-400">
+          <i class="pi pi-check-circle"></i>
+          Product Organization
+        </div>
+      </div>
+
+      <!-- Categories -->
+      <div
+        (click)="goTo('categories')"
+        class="rounded-2xl cursor-pointer border border-gray-200 dark:border-zinc-800 p-6 hover:border-rose-300 transition-colors space-y-4"
+      >
+        <div
+          class="size-12 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center"
+        >
+          <i class="pi pi-th-large text-xl"></i>
+        </div>
+
+        <h3 class="font-bold text-lg">Categories Management</h3>
+
+        <p class="text-sm text-gray-500 leading-6">
+          Organize products into meaningful categories to make browsing easier and improve the
+          shopping experience.
+        </p>
+
+        <div class="flex items-center gap-2 text-sm font-medium text-rose-700 dark:text-rose-400">
+          <i class="pi pi-check-circle"></i>
+          Better Organization
+        </div>
+      </div>
+
+      <!-- Occasions -->
+      <div
+        (click)="goTo('occasions')"
+        class="rounded-2xl cursor-pointer border border-gray-200 dark:border-zinc-800 p-6 hover:border-rose-300 transition-colors space-y-4"
+      >
+        <div class="size-12 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center">
+          <i class="pi pi-calendar text-xl"></i>
+        </div>
+
+        <h3 class="font-bold text-lg">Occasions Management</h3>
+
+        <p class="text-sm text-gray-500 leading-6">
+          Manage special occasions and connect your products with different celebrations and gifting
+          moments.
+        </p>
+
+        <div class="flex items-center gap-2 text-sm font-medium text-rose-700 dark:text-rose-400">
+          <i class="pi pi-check-circle"></i>
+          Special Moments
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Note -->
+  <section
+    class="flex flex-col sm:flex-row items-center gap-4 rounded-2xl bg-rose-50 dark:bg-rose-950/20 border border-rose-100 dark:border-rose-900/40 p-5"
+  >
+    <div
+      class="size-11 shrink-0 rounded-full bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 flex items-center justify-center"
+    >
+      <i class="pi pi-lightbulb text-xl"></i>
+    </div>
+
+    <div>
+      <h3 class="font-semibold text-sm">A Little Tip</h3>
+      <p class="text-sm text-gray-500 mt-1 leading-6">
+        Keep your products, categories, and occasions well organized to provide your customers with
+        a better shopping experience.
+      </p>
+    </div>
+  </section>
+</div>

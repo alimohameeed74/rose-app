@@ -15,7 +15,11 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
       req.url.includes('/addresses') ||
       req.url.includes('/notifications') ||
       req.url.includes('/orders') ||
-      req.url.includes('/payments'))
+      req.url.includes('/payments') ||
+      (req.method === 'DELETE' &&
+        (req.url.includes('/categories') ||
+          req.url.includes('/products') ||
+          req.url.includes('/occasions'))))
   ) {
     const token_ = JSON.parse(token);
     req = req.clone({

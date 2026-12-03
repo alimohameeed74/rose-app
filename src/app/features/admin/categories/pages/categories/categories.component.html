@@ -76,7 +76,16 @@
                 <button pButton icon="pi pi-pencil"></button>
 
                 <!-- Delete -->
-                <button pButton icon="pi pi-trash"></button>
+                <button
+                  (click)="deleteCategory(category.id)"
+                  [disabled]="deleteLoading() && deletedCategoryIds().includes(category.id)"
+                  pButton
+                  [icon]="
+                    deleteLoading() && deletedCategoryIds().includes(category.id)
+                      ? 'pi pi-spin pi-spinner'
+                      : 'pi pi-trash'
+                  "
+                ></button>
               </div>
             </td>
           }

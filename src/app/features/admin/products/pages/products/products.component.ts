@@ -1,3 +1,4 @@
+import { MessageService } from 'primeng/api';
 import { Component, DestroyRef, inject, OnInit, signal, WritableSignal } from '@angular/core';
 import { TableModule } from 'primeng/table';
 import { AdminProductsService } from '../../services/admin-products.service.js';
@@ -6,6 +7,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Skeleton } from 'primeng/skeleton';
 import { ButtonDirective } from 'primeng/button';
 import { CurrencyPipe } from '@angular/common';
+import { VerifyEmail } from '../../../../auth/models/response/verify-email.js';
 
 @Component({
   selector: 'app-products',
@@ -16,7 +18,11 @@ import { CurrencyPipe } from '@angular/common';
 export class ProductsComponent implements OnInit {
   private adminProductssService = inject(AdminProductsService);
   private destroyRef = inject(DestroyRef);
-  isLoading: WritableSignal<boolean> = signal(true);
+  private messageService = inject(MessageService);
+
+  isLoading: WritableSignal<boolean> = signal(false);
+  deleteLoading: WritableSignal<boolean> = signal(false);
+  deletedProductIds: WritableSignal<string[]> = signal([]);
   products: WritableSignal<AdminProduct[]> = signal([]);
 
   skeletonRows: any[] = Array.from({ length: 8 }, () => ({
@@ -30,10 +36,10 @@ export class ProductsComponent implements OnInit {
   constructor() {}
 
   ngOnInit() {
-    this.getAllOccassions();
+    this.getAllProducts();
   }
 
-  getAllOccassions() {
+  getAllProducts() {
     this.isLoading.set(true);
     this.adminProductssService
       .getAllProducts()
@@ -47,6 +53,30 @@ export class ProductsComponent implements OnInit {
         error: (err) => {
           this.isLoading.set(false);
           this.products.set([]);
+        },
+      });
+  }
+
+  deleteProduct(id: string) {
+    this.deletedProductIds().push(id);
+    this.deleteLoading.set(true);
+    this.adminProductssService
+      .deleteProduct(id)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (res: VerifyEmail) => {
+          this.deleteLoading.set(false);
+          this.deletedProductIds.set(this.deletedProductIds().filter((item) => item !== id));
+          this.messageService.add({
+            severity: 'success',
+            summary: 'Deleted successfully.',
+            detail: 'product deleted.',
+          });
+          this.getAllProducts();
+        },
+        error: () => {
+          this.deleteLoading.set(false);
+          this.deletedProductIds.set(this.deletedProductIds().filter((item) => item !== id));
         },
       });
   }

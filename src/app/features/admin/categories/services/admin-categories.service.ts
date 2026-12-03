@@ -5,6 +5,7 @@ import { map, Observable } from 'rxjs';
 import { AdminCategory } from '../models/admin-category.js';
 import { ApiResponse } from '../../../../core/models/api-response.js';
 import { Metadata } from '../../../home/occasions/models/occasion.js';
+import { VerifyEmail } from '../../../auth/models/response/verify-email.js';
 
 @Injectable({
   providedIn: 'root',
@@ -20,5 +21,10 @@ export class AdminCategoriesService {
         `${this.configService.devApiUrl_()}/categories?page=1&limit=50`,
       )
       .pipe(map((res) => res.payload.data));
+  }
+  deleteCategory(id: string): Observable<VerifyEmail> {
+    return this.httpClient.delete<VerifyEmail>(
+      `${this.configService.devApiUrl_()}/categories/${id}`,
+    );
   }
 }

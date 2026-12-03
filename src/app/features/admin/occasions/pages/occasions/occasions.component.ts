@@ -5,6 +5,8 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TableModule } from 'primeng/table';
 import { Skeleton } from 'primeng/skeleton';
 import { ButtonDirective } from 'primeng/button';
+import { MessageService } from 'primeng/api';
+import { VerifyEmail } from '../../../../auth/models/response/verify-email.js';
 
 @Component({
   selector: 'app-occasions',
@@ -15,7 +17,11 @@ import { ButtonDirective } from 'primeng/button';
 export class OccasionsComponent implements OnInit {
   private adminOccassionsService = inject(AdminOccssionsService);
   private destroyRef = inject(DestroyRef);
-  isLoading: WritableSignal<boolean> = signal(true);
+  private messageService = inject(MessageService);
+
+  deleteLoading: WritableSignal<boolean> = signal(false);
+  deletedOccasionIds: WritableSignal<string[]> = signal([]);
+  isLoading: WritableSignal<boolean> = signal(false);
   occassions: WritableSignal<AdminOccassion[]> = signal([]);
 
   skeletonRows: any[] = Array.from({ length: 8 }, () => ({
@@ -43,6 +49,30 @@ export class OccasionsComponent implements OnInit {
         error: (err) => {
           this.isLoading.set(false);
           this.occassions.set([]);
+        },
+      });
+  }
+
+  deleteOccasion(id: string) {
+    this.deletedOccasionIds().push(id);
+    this.deleteLoading.set(true);
+    this.adminOccassionsService
+      .deleteOccasion(id)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (res: VerifyEmail) => {
+          this.deleteLoading.set(false);
+          this.deletedOccasionIds.set(this.deletedOccasionIds().filter((item) => item !== id));
+          this.messageService.add({
+            severity: 'success',
+            summary: 'Deleted successfully.',
+            detail: 'occasion deleted.',
+          });
+          this.getAllOccassions();
+        },
+        error: () => {
+          this.deleteLoading.set(false);
+          this.deletedOccasionIds.set(this.deletedOccasionIds().filter((item) => item !== id));
         },
       });
   }

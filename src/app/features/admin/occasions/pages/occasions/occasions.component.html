@@ -44,7 +44,7 @@
       </ng-template>
 
       <!-- Table Body -->
-      <ng-template pTemplate="body" let-occassion>
+      <ng-template pTemplate="body" let-occasion>
         <tr>
           @if (isLoading()) {
             <td>
@@ -60,13 +60,13 @@
           } @else {
             <td>
               <span class="font-medium text-(--mode-color)">
-                {{ occassion.title }}
+                {{ occasion.title }}
               </span>
             </td>
 
             <td>
               <span class="text-sm text-(--mode-color)">
-                {{ occassion.description }}
+                {{ occasion.description }}
               </span>
             </td>
 
@@ -76,7 +76,16 @@
                 <button pButton icon="pi pi-pencil"></button>
 
                 <!-- Delete -->
-                <button pButton icon="pi pi-trash"></button>
+                <button
+                  (click)="deleteOccasion(occasion.id)"
+                  [disabled]="deleteLoading() && deletedOccasionIds().includes(occasion.id)"
+                  pButton
+                  [icon]="
+                    deleteLoading() && deletedOccasionIds().includes(occasion.id)
+                      ? 'pi pi-spin pi-spinner'
+                      : 'pi pi-trash'
+                  "
+                ></button>
               </div>
             </td>
           }
