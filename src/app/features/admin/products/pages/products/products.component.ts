@@ -8,6 +8,7 @@ import { Skeleton } from 'primeng/skeleton';
 import { ButtonDirective } from 'primeng/button';
 import { CurrencyPipe } from '@angular/common';
 import { VerifyEmail } from '../../../../auth/models/response/verify-email.js';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-products',
@@ -19,11 +20,13 @@ export class ProductsComponent implements OnInit {
   private adminProductssService = inject(AdminProductsService);
   private destroyRef = inject(DestroyRef);
   private messageService = inject(MessageService);
+  private router = inject(Router);
 
   isLoading: WritableSignal<boolean> = signal(false);
   deleteLoading: WritableSignal<boolean> = signal(false);
   deletedProductIds: WritableSignal<string[]> = signal([]);
   products: WritableSignal<AdminProduct[]> = signal([]);
+  isEdit: WritableSignal<boolean> = signal(false);
 
   skeletonRows: any[] = Array.from({ length: 8 }, () => ({
     id: 0,
@@ -79,5 +82,14 @@ export class ProductsComponent implements OnInit {
           this.deletedProductIds.set(this.deletedProductIds().filter((item) => item !== id));
         },
       });
+  }
+
+  goToForm(id: string = '', isEdit: boolean) {
+    this.isEdit.set(isEdit);
+    if (this.isEdit()) {
+      this.router.navigate([`/admin/products/edit/${id}`]);
+    } else {
+      this.router.navigate([`/admin/products/create`]);
+    }
   }
 }

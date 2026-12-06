@@ -16,7 +16,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
       req.url.includes('/notifications') ||
       req.url.includes('/orders') ||
       req.url.includes('/payments') ||
-      (req.method === 'DELETE' &&
+      ((req.method === 'DELETE' || req.method === 'POST' || req.method === 'PATCH') &&
         (req.url.includes('/categories') ||
           req.url.includes('/products') ||
           req.url.includes('/occasions'))))

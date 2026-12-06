@@ -1,0 +1,112 @@
+<div class="w-full">
+  <div class="mb-8">
+    <p class="text-sm uppercase tracking-widest text-(--primary-color) font-semibold mb-2">
+      Occasion Management
+    </p>
+    <h1 class="text-3xl font-bold text-(--mode-color)">
+      {{ isEdit() ? 'Edit' : 'Create' }} Occasion
+    </h1>
+    <p class="text-sm text-(--placeholder)">
+      {{ isEdit() ? 'Edit' : 'Add a new' }} Occasion to organize your products and make browsing
+      easier.
+    </p>
+  </div>
+
+  <div
+    class="bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-700 p-6 md:p-8 shadow-sm"
+  >
+    <form [formGroup]="occasionForm" (ngSubmit)="submit()" class="space-y-6">
+      <div>
+        <label
+          for="title"
+          class="block text-sm uppercase tracking-wider text-(--mode-color) mb-2 font-medium"
+        >
+          OccasionName
+        </label>
+
+        <input
+          type="text"
+          id="title"
+          name="title"
+          formControlName="title"
+          pInputText
+          placeholder="Enter occasion name"
+          class="w-full placeholder:text-(--placeholder)!"
+        />
+        @if (titleController.errors && titleController.touched) {
+          @if (titleController.hasError('required')) {
+            <app-err-mess mess="Title Is Required"></app-err-mess>
+          }
+          @if (titleController.hasError('pattern')) {
+            <app-err-mess mess="Invalid Title"></app-err-mess>
+          }
+        }
+      </div>
+
+      <div>
+        <label
+          for="description"
+          class="block text-sm uppercase tracking-wider text-(--mode-color) mb-2 font-medium"
+        >
+          Description
+        </label>
+
+        <textarea
+          id="description"
+          name="description"
+          formControlName="description"
+          rows="5"
+          pInputText
+          placeholder="Write a short description for this occasion..."
+          class="w-full resize-none placeholder:text-(--placeholder)!"
+        ></textarea>
+        @if (descriptionController.errors && descriptionController.touched) {
+          @if (descriptionController.hasError('required')) {
+            <app-err-mess mess="Description Is Required"></app-err-mess>
+          }
+          @if (descriptionController.hasError('pattern')) {
+            <app-err-mess mess="Invalid Description"></app-err-mess>
+          }
+        }
+      </div>
+
+      <div
+        class="flex flex-col sm:flex-row justify-end gap-3 pt-4 border-t border-zinc-200 dark:border-zinc-700"
+      >
+        @if (isEdit()) {
+          <button
+            (click)="goToList()"
+            type="button"
+            pButton
+            label="Back to list"
+            class="w-full sm:w-auto"
+          ></button>
+        } @else {
+          <button
+            (click)="resetForm()"
+            type="button"
+            pButton
+            label="Cancel"
+            severity="secondary"
+            class="w-full sm:w-auto"
+          ></button>
+        }
+
+        <button
+          [disabled]="occasionForm.invalid"
+          type="submit"
+          pButton
+          class="w-full sm:w-auto font-medium"
+        >
+          @if (isEdit()) {
+            <i class="pi pi-save me-2"></i>
+            Save Changes
+          } @else {
+            <i class="pi pi-plus me-2"></i>
+            Create Occasion
+          }
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

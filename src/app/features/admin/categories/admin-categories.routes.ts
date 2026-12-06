@@ -11,4 +11,14 @@ export const routes: Route[] = [
     loadComponent: () =>
       import('./pages/categories/categories.component').then((p) => p.CategoriesComponent),
   },
+  {
+    path: 'create',
+    loadComponent: () =>
+      import('./pages/category-form/category-form.component').then((p) => p.CategoryFormComponent),
+  },
+  {
+    path: 'edit/:id',
+    loadComponent: () =>
+      import('./pages/category-form/category-form.component').then((p) => p.CategoryFormComponent),
+  },
 ];

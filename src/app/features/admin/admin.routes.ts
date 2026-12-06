@@ -21,7 +21,6 @@ export const routes: Route[] = [
   },
   {
     path: 'products',
-    loadComponent: () =>
-      import('./products/pages/products/products.component').then((p) => p.ProductsComponent),
+    loadChildren: () => import('./products/admin-products.routes').then((r) => r.routes),
   },
 ];

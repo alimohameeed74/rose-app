@@ -7,6 +7,7 @@ import { AdminCategory } from '../../models/admin-category.js';
 import { AdminCategoriesService } from '../../services/admin-categories.service.js';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { VerifyEmail } from '../../../../auth/models/response/verify-email.js';
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-categories',
   templateUrl: './categories.component.html',
@@ -17,9 +18,11 @@ export class CategoriesComponent implements OnInit {
   private adminCateoriesService = inject(AdminCategoriesService);
   private messageService = inject(MessageService);
   private destroyRef = inject(DestroyRef);
+  private router = inject(Router);
 
   isLoading: WritableSignal<boolean> = signal(false);
   deleteLoading: WritableSignal<boolean> = signal(false);
+  isEdit: WritableSignal<boolean> = signal(false);
   deletedCategoryIds: WritableSignal<string[]> = signal([]);
   categories: WritableSignal<AdminCategory[]> = signal([]);
 
@@ -74,5 +77,14 @@ export class CategoriesComponent implements OnInit {
           this.deletedCategoryIds.set(this.deletedCategoryIds().filter((item) => item !== id));
         },
       });
+  }
+
+  goToForm(id: string = '', isEdit: boolean) {
+    this.isEdit.set(isEdit);
+    if (this.isEdit()) {
+      this.router.navigate([`/admin/categories/edit/${id}`]);
+    } else {
+      this.router.navigate([`/admin/categories/create`]);
+    }
   }
 }

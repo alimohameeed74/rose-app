@@ -3,7 +3,13 @@
   <div class="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
     <h1 class="text-3xl font-bold text-(--mode-color)">All Categories</h1>
 
-    <button pButton icon="pi pi-plus" label="Add a new category" class="font-medium"></button>
+    <button
+      (click)="goToForm('', false)"
+      pButton
+      icon="pi pi-plus"
+      label="Add a new category"
+      class="font-medium"
+    ></button>
   </div>
   <div class="rounded-xl bg-(--mode-bg) border border-(--placeholder) p-4 shadow-xl">
     <!-- Search -->
@@ -73,7 +79,7 @@
             <td>
               <div class="flex items-center justify-between lg:justify-end gap-2">
                 <!-- Edit -->
-                <button pButton icon="pi pi-pencil"></button>
+                <button (click)="goToForm(category.id, true)" pButton icon="pi pi-pencil"></button>
 
                 <!-- Delete -->
                 <button

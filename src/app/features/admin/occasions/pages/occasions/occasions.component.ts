@@ -7,6 +7,7 @@ import { Skeleton } from 'primeng/skeleton';
 import { ButtonDirective } from 'primeng/button';
 import { MessageService } from 'primeng/api';
 import { VerifyEmail } from '../../../../auth/models/response/verify-email.js';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-occasions',
@@ -18,11 +19,13 @@ export class OccasionsComponent implements OnInit {
   private adminOccassionsService = inject(AdminOccssionsService);
   private destroyRef = inject(DestroyRef);
   private messageService = inject(MessageService);
+  private router = inject(Router);
 
   deleteLoading: WritableSignal<boolean> = signal(false);
   deletedOccasionIds: WritableSignal<string[]> = signal([]);
   isLoading: WritableSignal<boolean> = signal(false);
   occassions: WritableSignal<AdminOccassion[]> = signal([]);
+  isEdit: WritableSignal<boolean> = signal(false);
 
   skeletonRows: any[] = Array.from({ length: 8 }, () => ({
     id: 0,
@@ -75,5 +78,14 @@ export class OccasionsComponent implements OnInit {
           this.deletedOccasionIds.set(this.deletedOccasionIds().filter((item) => item !== id));
         },
       });
+  }
+
+  goToForm(id: string = '', isEdit: boolean) {
+    this.isEdit.set(isEdit);
+    if (this.isEdit()) {
+      this.router.navigate([`/admin/occasions/edit/${id}`]);
+    } else {
+      this.router.navigate([`/admin/occasions/create`]);
+    }
   }
 }

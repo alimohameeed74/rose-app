@@ -6,6 +6,7 @@ import { AdminOccassion } from '../models/admin-occassion.js';
 import { Metadata } from '../../../home/occasions/models/occasion.js';
 import { ApiResponse } from '../../../../core/models/api-response.js';
 import { VerifyEmail } from '../../../auth/models/response/verify-email.js';
+import { AdminCreateOccasion } from '../models/admin-create-occasion.js';
 
 @Injectable({
   providedIn: 'root',
@@ -27,5 +28,20 @@ export class AdminOccssionsService {
     return this.httpClient.delete<VerifyEmail>(
       `${this.configService.devApiUrl_()}/occasions/${id}`,
     );
+  }
+
+  getById(id: string): Observable<AdminOccassion> {
+    return this.httpClient
+      .get<ApiResponse<{ occasion: AdminOccassion }>>(
+        `${this.configService.devApiUrl_()}/occasions/${id}`,
+      )
+      .pipe(map((res) => res.payload.occasion));
+  }
+
+  createOccasion(data: AdminCreateOccasion): Observable<any> {
+    return this.httpClient.post<any>(`${this.configService.devApiUrl_()}/occasions`, data);
+  }
+  updateOccasion(id: string, data: { title: string; description: string }) {
+    return this.httpClient.patch<any>(`${this.configService.devApiUrl_()}/occasions/${id}`, data);
   }
 }
