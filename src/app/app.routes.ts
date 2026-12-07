@@ -32,7 +32,9 @@ export const routes: Routes = [
       ),
     loadChildren: () => import('./features/admin/admin.routes.js').then((r) => r.routes),
   },
-  //   {
-  //     path: '**',
-  //   },
+  {
+    path: '**',
+    loadComponent: () =>
+      import('./layouts/not-found/not-found.component').then((p) => p.NotFoundComponent),
+  },
 ];
